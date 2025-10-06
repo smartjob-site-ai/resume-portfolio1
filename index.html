@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پرتفولیو حرفه‌ای | [نام شما]</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4B0082',
+                        secondary: '#FFD700',
+                        dark: '#1a1a2e',
+                        light: '#f8f9fa',
+                    },
+                    fontFamily: {
+                        vazir: ['Vazirmatn', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        /* انیمیشن‌ها */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInDown {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* کلاس‌های سفارشی */
+        .gradient-bg {
+            background: linear-gradient(135deg, #4B0082 0%, #1a1a2e 100%);
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .skill-bar {
+            height: 10px;
+            border-radius: 5px;
+            background: linear-gradient(90deg, #4B0082 0%, #FFD700 100%);
+            transition: width 2s ease;
+        }
+
+        .project-card:hover .project-overlay {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #4B0082;
+            border: 3px solid #FFD700;
+            right: -10px;
+            top: 0;
+        }
+
+        /* دکمه اسکرول به بالا */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: #4B0082;
+            color: #FFD700;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 100;
+            opacity: 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .scroll-top.active {
+            opacity: 1;
+        }
+
+        /* هامبورگر منو */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background: #FFD700;
+            margin: 5px 0;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        /* ریسپانسیو */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            nav ul {
+                position: fixed;
+                top: 80px;
+                right: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: rgba(75, 0, 130, 0.95);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                transition: all 0.5s ease;
+            }
+
+            nav ul.active {
+                right: 0;
+            }
+
+            nav ul li {
+                margin: 15px 0;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .about-content {
+                flex-direction: column;
+            }
+
+            .about-img {
+                margin-bottom: 30px;
+            }
+
+            .timeline::before {
+                right: 31px;
+            }
+
+            .timeline-item {
+                padding-right: 70px;
+                padding-left: 25px;
+            }
+
+            .timeline-item::before {
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body class="font-vazir">
+    <!-- نوار ناوبری -->
+    <header class="gradient-bg text-white fixed w-full z-50 shadow-lg">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-secondary">پرتفولیو<span class="text-white">من</span></div>
+            
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            
+            <ul class="flex space-x-8 space-x-reverse">
+                <li><a href="#home" class="text-white hover:text-secondary transition duration-300">خانه</a></li>
+                <li><a href="#about" class="text-white hover:text-secondary transition duration-300">درباره من</a></li>
+                <li><a href="#skills" class="text-white hover:text-secondary transition duration-300">مهارت‌ها</a></li>
+                <li><a href="#services" class="text-white hover:text-secondary transition duration-300">خدمات</a></li>
+                <li><a href="#portfolio" class="text-white hover:text-secondary transition duration-300">نمونه کارها</a></li>
+                <li><a href="#experience" class="text-white hover:text-secondary transition duration-300">سوابق</a></li>
+                <li><a href="#contact" class="text-white hover:text-secondary transition duration-300">تماس</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- بخش هیرو -->
+    <section id="home" class="gradient-bg min-h-screen flex items-center justify-center text-white pt-20">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 text-center md:text-right mb-10 md:mb-0 animate__animated animate__fadeInLeft">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6">سلام، من <span class="text-secondary">امیرحسین یوسفی&nbsp;</span> هستم</h1>
+                <p class="text-xl md:text-2xl mb-8">طراح و توسعه‌دهنده وب خلاق</p>
+                <div class="flex justify-center md:justify-start space-x-4 space-x-reverse">
+                    <a href="#portfolio" class="bg-secondary text-primary px-8 py-3 rounded-full font-semibold hover:bg-white transition duration-300 shadow-lg">نمونه کارها</a>
+                    <a href="#contact" class="border-2 border-secondary text-secondary px-8 py-3 rounded-full font-semibold hover:bg-secondary hover:text-primary transition duration-300">تماس با من</a>
+                </div>
+                <div class="mt-12 flex justify-center md:justify-start space-x-6 space-x-reverse">
+                    <a href="#" class="text-white hover:text-secondary text-2xl transition duration-300"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" class="text-white hover:text-secondary text-2xl transition duration-300"><i class="fab fa-github"></i></a>
+                    <a href="#" class="text-white hover:text-secondary text-2xl transition duration-300"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="text-white hover:text-secondary text-2xl transition duration-300"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center animate__animated animate__fadeInRight">
+                <div class="relative w-64 h-64 md:w-80 md:h-80">
+                    <div class="absolute inset-0 bg-secondary opacity-20 rounded-full animate-pulse"></div>
+                    <div class="absolute inset-4 bg-primary rounded-full flex items-center justify-center overflow-hidden shadow-2xl">
+                        <img src="img/logo.png" alt="تصویر من" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش درباره من -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center text-primary mb-16">درباره <span class="text-secondary">من</span></h2>
+            
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/3 mb-10 md:mb-0 flex justify-center">
+                    <div class="relative w-64 h-64 rounded-full overflow-hidden shadow-2xl">
+                        <img src="img/logo.png" alt="تصویر من" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-primary opacity-20"></div>
+                    </div>
+                </div>
+                
+                <div class="md:w-2/3 md:pr-10">
+                    <h3 class="text-2xl font-semibold text-primary mb-4">من کی هستم؟</h3>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        من یک طراح و توسعه‌دهنده وب با بیش از 5 سال تجربه در زمینه طراحی و پیاده‌سازی وبسایت‌های مدرن و کاربردی هستم. تخصص من در ایجاد تجربیات کاربری جذاب و رابط‌های کاربری زیبا است که هم نیازهای کسب‌وکارها را برآورده می‌کند و هم کاربران را راضی نگه می‌دارد.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                        <div>
+                            <p class="text-gray-700"><span class="font-semibold text-primary">نام:</span> [نام شما]</p>
+                            <p class="text-gray-700"><span class="font-semibold text-primary">سن:</span> [سن شما]</p>
+                            <p class="text-gray-700"><span class="font-semibold text-primary">تحصیلات:</span> [مدرک تحصیلی]</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-700"><span class="font-semibold text-primary">شهر:</span> [شهر شما]</p>
+                            <p class="text-gray-700"><span class="font-semibold text-primary">ایمیل:</span> [ایمیل شما]</p>
+                            <p class="text-gray-700"><span class="font-semibold text-primary">فریلنسر:</span> بله/خیر</p>
+                        </div>
+                    </div>
+                    
+                    <a href="#" class="inline-block bg-primary text-white px-6 py-3 rounded-full font-semibold hover:bg-opacity-90 transition duration-300 shadow-md">
+                        دانلود رزومه <i class="fas fa-download mr-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش مهارت‌ها -->
+    <section id="skills" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center text-primary mb-16">مهارت‌های <span class="text-secondary">من</span></h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div>
+                    <h3 class="text-2xl font-semibold text-primary mb-6">مهارت‌های فنی</h3>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium text-gray-800">HTML/CSS</span>
+                                <span class="font-medium text-primary">95%</span>
+                            </div>
+                            <div class="w-full bg-gray-300 rounded-full h-2.5">
+                                <div class="skill-bar h-2.5 rounded-full" data-width="95%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium text-gray-800">JavaScript</span>
+                                <span class="font-medium text-primary">85%</span>
+                            </div>
+                            <div class="w-full bg-gray-300 rounded-full h-2.5">
+                                <div class="skill-bar h-2.5 rounded-full" data-width="85%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium text-gray-800">React</span>
+                                <span class="font-medium text-primary">80%</span>
+                            </div>
+                            <div class="w-full bg-gray-300 rounded-full h-2.5">
+                                <div class="skill-bar h-2.5 rounded-full" data-width="80%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium text-gray-800">UI/UX Design</span>
+                                <span class="font-medium text-primary">90%</span>
+                            </div>
+                            <div class="w-full bg-gray-300 rounded-full h-2.5">
+                                <div class="skill-bar h-2.5 rounded-full" data-width="90%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-2xl font-semibold text-primary mb-6">مهارت‌های حرفه‌ای</h3>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium text-gray-800">برقراری ارتباط</span>
+                                <span class="font-medium text-primary">90%</span>
+                            </div>
+                            <div class="w-full bg-gray-300 rounded-full h-2.5">
+                                <div class="skill-bar h-2.5 rounded-full" data-width="90%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium text-gray-800">کار تیمی</span>
+                                <span class="font-medium text-primary">85%</span>
+                            </div>
+                            <div class="w-full bg-gray-300 rounded-full h-2.5">
+                                <div class="skill-bar h-2.5 rounded-full" data-width="85%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium text-gray-800">مدیریت پروژه</span>
+                                <span class="font-medium text-primary">75%</span>
+                            </div>
+                            <div class="w-full bg-gray-300 rounded-full h-2.5">
+                                <div class="skill-bar h-2.5 rounded-full" data-width="75%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium text-gray-800">خلاقیت</span>
+                                <span class="font-medium text-primary">95%</span>
+                            </div>
+                            <div class="w-full bg-gray-300 rounded-full h-2.5">
+                                <div class="skill-bar h-2.5 rounded-full" data-width="95%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-md text-center hover:shadow-lg transition duration-300">
+                    <div class="text-4xl text-primary mb-4"><i class="fas fa-code"></i></div>
+                    <h4 class="text-xl font-semibold mb-2">توسعه وب</h4>
+                    <p class="text-gray-600">توسعه وبسایت‌های مدرن و واکنشگرا</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-md text-center hover:shadow-lg transition duration-300">
+                    <div class="text-4xl text-primary mb-4"><i class="fas fa-mobile-alt"></i></div>
+                    <h4 class="text-xl font-semibold mb-2">واکنشگرا</h4>
+                    <p class="text-gray-600">طراحی مناسب برای تمام دستگاه‌ها</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-md text-center hover:shadow-lg transition duration-300">
+                    <div class="text-4xl text-primary mb-4"><i class="fas fa-paint-brush"></i></div>
+                    <h4 class="text-xl font-semibold mb-2">طراحی UI/UX</h4>
+                    <p class="text-gray-600">تجربه کاربری عالی و رابط زیبا</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-md text-center hover:shadow-lg transition duration-300">
+                    <div class="text-4xl text-primary mb-4"><i class="fas fa-search"></i></div>
+                    <h4 class="text-xl font-semibold mb-2">سئو</h4>
+                    <p class="text-gray-600">بهینه‌سازی برای موتورهای جستجو</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش خدمات -->
+    <section id="services" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center text-primary mb-16">خدمات <span class="text-secondary">من</span></h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-100 p-8 rounded-xl shadow-lg hover:shadow-xl transition duration-300 group">
+                    <div class="text-5xl text-primary mb-6 group-hover:text-secondary transition duration-300">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">توسعه وب</h3>
+                    <p class="text-gray-700 mb-4">
+                        طراحی و توسعه وبسایت‌های حرفه‌ای و سفارشی با استفاده از آخرین تکنولوژی‌های روز دنیا.
+                    </p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2"></i> توسعه Front-end</li>
+                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2"></i> توسعه Back-end</li>
+                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2"></i> وبسایت‌های داینامیک</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-gray-100 p-8 rounded-xl shadow-lg hover:shadow-xl transition duration-300 group">
+                    <div class="text-5xl text-primary mb-6 group-hover:text-secondary transition duration-300">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">طراحی واکنشگرا</h3>
+                    <p class="text-gray-700 mb-4">
+                        طراحی وبسایت‌هایی که در تمام دستگاه‌ها از موبایل تا دسکتاپ به بهترین شکل نمایش داده می‌شوند.
+                    </p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2"></i> طراحی Mobile-first</li>
+                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2"></i> تست Cross-browser</li>
+                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2"></i> بهینه‌سازی Performance</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-gray-100 p-8 rounded-xl shadow-lg hover:shadow-xl transition duration-300 group">
+                    <div class="text-5xl text-primary mb-6 group-hover:text-secondary transition duration-300">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">طراحی UI/UX</h3>
+                    <p class="text-gray-700 mb-4">
+                        ایجاد تجربیات کاربری جذاب و رابط‌های کاربری زیبا که کاربران را مجذوب خود می‌کند.
+                    </p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2"></i> طراحی Wireframe</li>
+                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2"></i> طراحی Prototype</li>
+                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2"></i> تست کاربری</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-gray-100 p-8 rounded-xl shadow-lg hover:shadow-xl transition duration-300 group">
+                    <div class="text-5xl text-primary mb-6 group-hover:text-secondary transition duration-300">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">سئو و بهینه‌سازی</h3>
+                    <p class="text-gray-700 mb-4">
+                        بهینه‌سازی وبسایت برای موتورهای جستجو و افزایش رتبه در نتایج جستجو.
+                    </p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2"></i> تحلیل کلمات کلیدی</li>
+                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2"></i> بهینه‌سازی محتوا</li>
+                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2"></i> تحلیل رقبا</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-gray-100 p-8 rounded-xl shadow-lg hover:shadow-xl transition duration-300 group">
+                    <div class="text-5xl text-primary mb-6 group-hover:text-secondary transition duration-300">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">فروشگاه اینترنتی</h3>
+                    <p class="text-gray-700 mb-4">
+                        طراحی و توسعه فروشگاه‌های اینترنتی حرفه‌ای با امکانات کامل برای تجارت الکترونیک.
+                    </p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2"></i> درگاه پرداخت</li>
+                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2"></i> مدیریت محصولات</li>
+                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2"></i> سیستم سفارش‌دهی</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-gray-100 p-8 rounded-xl shadow-lg hover:shadow-xl transition duration-300 group">
+                    <div class="text-5xl text-primary mb-6 group-hover:text-secondary transition duration-300">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">پشتیبانی</h3>
+                    <p class="text-gray-700 mb-4">
+                        پشتیبانی و نگهداری وبسایت پس از راه‌اندازی با گارانتی و خدمات پس از فروش.
+                    </p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2"></i> آپدیت منظم</li>
+                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2"></i> رفع باگ</li>
+                        <li class="flex items-center"><i class="fas fa-check text-secondary mr-2"></i> مشاوره رایگان</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش نمونه کارها -->
+    <section id="portfolio" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center text-primary mb-16">نمونه <span class="text-secondary">کارها</span></h2>
+            
+            <div class="flex justify-center mb-12">
+                <div class="inline-flex rounded-md shadow-sm">
+                    <button type="button" class="px-6 py-3 rounded-r-lg border border-primary bg-primary text-white font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+                        همه
+                    </button>
+                    <button type="button" class="px-6 py-3 border-t border-b border-primary text-primary font-medium hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+                        طراحی وب
+                    </button>
+                    <button type="button" class="px-6 py-3 border-t border-b border-primary text-primary font-medium hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+                        اپلیکیشن
+                    </button>
+                    <button type="button" class="px-6 py-3 rounded-l-lg border border-primary text-primary font-medium hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+                        گرافیک
+                    </button>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="project-card relative overflow-hidden rounded-xl shadow-lg group">
+                    <img src="img/poster 2.png" alt="پروژه 1" class="w-full h-64 object-cover">
+                    <div class="project-overlay absolute inset-0 bg-primary bg-opacity-90 flex flex-col justify-center items-center opacity-0 transition duration-500 transform scale-90">
+                        <h3 class="text-2xl font-bold text-white mb-2">پروژه فروشگاه اینترنتی</h3>
+                        <p class="text-gray-200 text-center px-4 mb-4">یک فروشگاه اینترنتی کامل با امکانات پیشرفته</p>
+                        <div class="flex space-x-4 space-x-reverse">
+                            <a href="#" class="bg-secondary text-primary px-4 py-2 rounded-full font-medium hover:bg-white transition duration-300">
+                                <i class="fas fa-link"></i>
+                            </a>
+                            <a href="#" class="bg-white text-primary px-4 py-2 rounded-full font-medium hover:bg-secondary transition duration-300">
+                                <i class="fas fa-search"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card relative overflow-hidden rounded-xl shadow-lg group">
+                    <img src="img/poster 2.png" alt="پروژه 2" class="w-full h-64 object-cover">
+                    <div class="project-overlay absolute inset-0 bg-primary bg-opacity-90 flex flex-col justify-center items-center opacity-0 transition duration-500 transform scale-90">
+                        <h3 class="text-2xl font-bold text-white mb-2">پروژه وبلاگ شخصی</h3>
+                        <p class="text-gray-200 text-center px-4 mb-4">یک وبلاگ شخصی با سیستم مدیریت محتوا</p>
+                        <div class="flex space-x-4 space-x-reverse">
+                            <a href="#" class="bg-secondary text-primary px-4 py-2 rounded-full font-medium hover:bg-white transition duration-300">
+                                <i class="fas fa-link"></i>
+                            </a>
+                            <a href="#" class="bg-white text-primary px-4 py-2 rounded-full font-medium hover:bg-secondary transition duration-300">
+                                <i class="fas fa-search"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card relative overflow-hidden rounded-xl shadow-lg group">
+                    <img src="img/poster 2.png" alt="پروژه 3" class="w-full h-64 object-cover">
+                    <div class="project-overlay absolute inset-0 bg-primary bg-opacity-90 flex flex-col justify-center items-center opacity-0 transition duration-500 transform scale-90">
+                        <h3 class="text-2xl font-bold text-white mb-2">پروژه اپلیکیشن موبایل</h3>
+                        <p class="text-gray-200 text-center px-4 mb-4">یک اپلیکیشن موبایل برای مدیریت کارها</p>
+                        <div class="flex space-x-4 space-x-reverse">
+                            <a href="#" class="bg-secondary text-primary px-4 py-2 rounded-full font-medium hover:bg-white transition duration-300">
+                                <i class="fas fa-link"></i>
+                            </a>
+                            <a href="#" class="bg-white text-primary px-4 py-2 rounded-full font-medium hover:bg-secondary transition duration-300">
+                                <i class="fas fa-search"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card relative overflow-hidden rounded-xl shadow-lg group">
+                    <img src="img/poster 2.png" alt="پروژه 4" class="w-full h-64 object-cover">
+                    <div class="project-overlay absolute inset-0 bg-primary bg-opacity-90 flex flex-col justify-center items-center opacity-0 transition duration-500 transform scale-90">
+                        <h3 class="text-2xl font-bold text-white mb-2">پروژه طراحی رابط کاربری</h3>
+                        <p class="text-gray-200 text-center px-4 mb-4">طراحی UI/UX برای یک اپلیکیشن مالی</p>
+                        <div class="flex space-x-4 space-x-reverse">
+                            <a href="#" class="bg-secondary text-primary px-4 py-2 rounded-full font-medium hover:bg-white transition duration-300">
+                                <i class="fas fa-link"></i>
+                            </a>
+                            <a href="#" class="bg-white text-primary px-4 py-2 rounded-full font-medium hover:bg-secondary transition duration-300">
+                                <i class="fas fa-search"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card relative overflow-hidden rounded-xl shadow-lg group">
+                    <img src="img/poster 2.png" alt="پروژه 5" class="w-full h-64 object-cover">
+                    <div class="project-overlay absolute inset-0 bg-primary bg-opacity-90 flex flex-col justify-center items-center opacity-0 transition duration-500 transform scale-90">
+                        <h3 class="text-2xl font-bold text-white mb-2">پروژه وبسایت شرکتی</h3>
+                        <p class="text-gray-200 text-center px-4 mb-4">وبسایت شرکتی با امکانات پیشرفته</p>
+                        <div class="flex space-x-4 space-x-reverse">
+                            <a href="#" class="bg-secondary text-primary px-4 py-2 rounded-full font-medium hover:bg-white transition duration-300">
+                                <i class="fas fa-link"></i>
+                            </a>
+                            <a href="#" class="bg-white text-primary px-4 py-2 rounded-full font-medium hover:bg-secondary transition duration-300">
+                                <i class="fas fa-search"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card relative overflow-hidden rounded-xl shadow-lg group">
+                    <img src="img/poster 2.png" alt="پروژه 6" class="w-full h-64 object-cover">
+                    <div class="project-overlay absolute inset-0 bg-primary bg-opacity-90 flex flex-col justify-center items-center opacity-0 transition duration-500 transform scale-90">
+                        <h3 class="text-2xl font-bold text-white mb-2">پروژه گرافیک</h3>
+                        <p class="text-gray-200 text-center px-4 mb-4">طراحی لوگو و هویت بصری برای یک برند</p>
+                        <div class="flex space-x-4 space-x-reverse">
+                            <a href="#" class="bg-secondary text-primary px-4 py-2 rounded-full font-medium hover:bg-white transition duration-300">
+                                <i class="fas fa-link"></i>
+                            </a>
+                            <a href="#" class="bg-white text-primary px-4 py-2 rounded-full font-medium hover:bg-secondary transition duration-300">
+                                <i class="fas fa-search"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#" class="inline-block bg-primary text-white px-8 py-3 rounded-full font-semibold hover:bg-opacity-90 transition duration-300 shadow-lg">
+                    مشاهده همه پروژه‌ها <i class="fas fa-arrow-left mr-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش سوابق کاری -->
+    <section id="experience" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center text-primary mb-16">سوابق <span class="text-secondary">کاری</span></h2>
+            
+            <div class="relative">
+                <div class="timeline absolute h-full w-1 bg-primary right-1/2 md:right-0 top-0"></div>
+                
+                <div class="space-y-12">
+                    <div class="timeline-item relative pl-0 md:pl-12 pr-12 md:pr-0">
+                        <div class="bg-gray-100 p-8 rounded-xl shadow-md">
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 class="text-xl font-semibold text-primary">توسعه‌دهنده Front-end</h3>
+                                <span class="bg-secondary text-white px-3 py-1 rounded-full text-sm">۱۳۹۸ - حال</span>
+                            </div>
+                            <h4 class="text-lg font-medium text-gray-700 mb-2">شرکت فناوری اطلاعات</h4>
+                            <p class="text-gray-600">
+                                مسئولیت توسعه رابط کاربری وبسایت‌ها و اپلیکیشن‌های تحت وب با استفاده از React.js و Vue.js. همکاری با تیم طراحی برای پیاده‌سازی دقیق طرح‌ها و بهبود تجربه کاربری.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item relative pl-0 md:pl-12 pr-12 md:pr-0">
+                        <div class="bg-gray-100 p-8 rounded-xl shadow-md">
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 class="text-xl font-semibold text-primary">طراح وب</h3>
+                                <span class="bg-secondary text-white px-3 py-1 rounded-full text-sm">۱۳۹۶ - ۱۳۹۸</span>
+                            </div>
+                            <h4 class="text-lg font-medium text-gray-700 mb-2">استودیو طراحی وب</h4>
+                            <p class="text-gray-600">
+                                طراحی و پیاده‌سازی وبسایت‌های شرکتی و شخصی با استفاده از HTML, CSS و JavaScript. ایجاد طرح‌های واکنشگرا و بهینه‌سازی شده برای موتورهای جستجو.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item relative pl-0 md:pl-12 pr-12 md:pr-0">
+                        <div class="bg-gray-100 p-8 rounded-xl shadow-md">
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 class="text-xl font-semibold text-primary">کارآموز طراحی وب</h3>
+                                <span class="bg-secondary text-white px-3 py-1 rounded-full text-sm">۱۳۹۵ - ۱۳۹۶</span>
+                            </div>
+                            <h4 class="text-lg font-medium text-gray-700 mb-2">آکادمی فناوری</h4>
+                            <p class="text-gray-600">
+                                یادگیری مبانی طراحی وب و پیاده‌سازی پروژه‌های کوچک تحت نظارت مربیان. آشنایی با استانداردهای وب و روش‌های طراحی مدرن.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش تماس با من -->
+    <section id="contact" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center text-primary mb-16">تماس <span class="text-secondary">با من</span></h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div>
+                    <h3 class="text-2xl font-semibold text-primary mb-6">در تماس باشید</h3>
+                    <p class="text-gray-700 mb-8">
+                        اگر پروژه‌ای دارید یا می‌خواهید درباره همکاری با من صحبت کنید، فرم تماس را پر کنید یا مستقیماً از طریق اطلاعات زیر با من در ارتباط باشید.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="bg-primary text-white p-3 rounded-full mr-4">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-semibold text-gray-800">آدرس</h4>
+                                <p class="text-gray-600">تهران، خیابان آزادی، کوچه دانش، پلاک ۱۲</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-primary text-white p-3 rounded-full mr-4">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-semibold text-gray-800">ایمیل</h4>
+                                <p class="text-gray-600">info@example.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-primary text-white p-3 rounded-full mr-4">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-semibold text-gray-800">تلفن</h4>
+                                <p class="text-gray-600">۰۹۱۲۱۲۳۴۵۶۷</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h4 class="text-lg font-semibold text-gray-800 mb-4">شبکه‌های اجتماعی</h4>
+                        <div class="flex space-x-4 space-x-reverse">
+                            <a href="#" class="bg-white text-primary w-12 h-12 rounded-full flex items-center justify-center shadow-md hover:bg-primary hover:text-white transition duration-300">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="bg-white text-primary w-12 h-12 rounded-full flex items-center justify-center shadow-md hover:bg-primary hover:text-white transition duration-300">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="#" class="bg-white text-primary w-12 h-12 rounded-full flex items-center justify-center shadow-md hover:bg-primary hover:text-white transition duration-300">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="bg-white text-primary w-12 h-12 rounded-full flex items-center justify-center shadow-md hover:bg-primary hover:text-white transition duration-300">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <form class="bg-white p-8 rounded-xl shadow-lg">
+                        <div class="mb-6">
+                            <label for="name" class="block text-gray-700 font-medium mb-2">نام شما</label>
+                            <input type="text" id="name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="نام و نام خانوادگی">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="email" class="block text-gray-700 font-medium mb-2">ایمیل شما</label>
+                            <input type="email" id="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="example@example.com">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="subject" class="block text-gray-700 font-medium mb-2">موضوع</label>
+                            <input type="text" id="subject" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="موضوع پیام">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="message" class="block text-gray-700 font-medium mb-2">پیام شما</label>
+                            <textarea id="message" rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="متن پیام..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-primary text-white py-3 px-6 rounded-lg font-semibold hover:bg-opacity-90 transition duration-300 shadow-md">
+                            ارسال پیام <i class="fas fa-paper-plane mr-2"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش فوتر -->
+    <footer class="gradient-bg text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">درباره من</h3>
+                    <p class="mb-4">
+                        من یک طراح و توسعه‌دهنده وب خلاق و پرشور هستم که عاشق خلق طرح‌های زیبا و تجربیات کاربری منحصر به فرد است.
+                    </p>
+                    <div class="flex space-x-4 space-x-reverse">
+                        <a href="#" class="text-white hover:text-secondary text-xl transition duration-300"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="text-white hover:text-secondary text-xl transition duration-300"><i class="fab fa-github"></i></a>
+                        <a href="#" class="text-white hover:text-secondary text-xl transition duration-300"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white hover:text-secondary text-xl transition duration-300"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">لینک‌های مفید</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="hover:text-secondary transition duration-300">خانه</a></li>
+                        <li><a href="#about" class="hover:text-secondary transition duration-300">درباره من</a></li>
+                        <li><a href="#services" class="hover:text-secondary transition duration-300">خدمات</a></li>
+                        <li><a href="#portfolio" class="hover:text-secondary transition duration-300">نمونه کارها</a></li>
+                        <li><a href="#contact" class="hover:text-secondary transition duration-300">تماس</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">خبرنامه</h3>
+                    <p class="mb-4">
+                        برای دریافت آخرین اخبار و پروژه‌های من در خبرنامه عضو شوید.
+                    </p>
+                    <form class="flex">
+                        <input type="email" placeholder="ایمیل شما" class="px-4 py-2 w-full rounded-r-lg focus:outline-none text-gray-800">
+                        <button type="submit" class="bg-secondary text-primary px-4 py-2 rounded-l-lg font-semibold hover:bg-white transition duration-300">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 pt-8 text-center">
+                <p>
+                    © ۱۴۰۲ - تمامی حقوق برای <span class="text-secondary font-semibold">پرتفولیو من</span> محفوظ است.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- دکمه اسکرول به بالا -->
+    <div class="scroll-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- اسکریپت‌های جاوااسکریپت -->
+    <script>
+        // منوی هامبورگر
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('nav ul');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        
+        // بستن منو هنگام کلیک روی لینک
+        document.querySelectorAll('nav ul li a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        // اسکرول نرم
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // دکمه اسکرول به بالا
+        const scrollTopBtn = document.querySelector('.scroll-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollTopBtn.classList.add('active');
+            } else {
+                scrollTopBtn.classList.remove('active');
+            }
+        });
+        
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+// انیمیشن مهارت‌ها هنگام اسکرول
+const skillBars = document.querySelectorAll('.skill-bar');
+
+function animateSkills() {
+  skillBars.forEach(bar => {
+    const targetWidth = bar.dataset.width;
+    bar.style.width = '0%'; // شروع خالی
+    setTimeout(() => {
+      bar.style.transition = 'width 2s ease-in-out';
+      bar.style.width = targetWidth; // رسیدن به مقدار هدف
+    }, 100);
+  });
+}
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      animateSkills();
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+
+observer.observe(document.querySelector('#skills'));
+
+		// ***** فیلتر پروژه‌ها در بخش نمونه کار *****
+const filterButtons = document.querySelectorAll('#portfolio button');
+const projectCards = document.querySelectorAll('#portfolio .project-card');
+
+filterButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    const selectedCategory = button.textContent.trim();
+
+    filterButtons.forEach(btn => btn.classList.remove('bg-primary', 'text-white'));
+    button.classList.add('bg-primary', 'text-white');
+
+    projectCards.forEach(card => {
+      const projectTitle = card.querySelector('h3').textContent;
+
+      if (selectedCategory === 'همه') {
+        card.style.display = 'block';
+      } else if (projectTitle.includes(selectedCategory)) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  });
+});
+
+    </script>
+</body>
+</html>
